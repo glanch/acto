@@ -9,7 +9,7 @@
       (modulesPath + "/installer/scan/not-detected.nix")
       ./modules/hardware/msi-pro-x670-p.nix
       ./modules/hardware/disks
-      ./modules/hardware/brightness.nix
+#      ./modules/hardware/brightness.nix
       ./modules/hardware/bluetooth.nix
       ./modules/hardware/coolercontrol.nix
       ./modules/hardware/amdgpu.nix

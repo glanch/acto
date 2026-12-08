@@ -12,6 +12,7 @@ in
     {
       # Enable Tailscale as client, imperatively configured
       services.tailscale.enable = true;
+      services.tailscale.useRoutingFeatures = "server";
     };
 }
 

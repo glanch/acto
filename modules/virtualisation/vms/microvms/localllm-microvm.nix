@@ -18,7 +18,7 @@ in
 
   config =
     let
-      maxVMs = 2;
+      maxVMs = 5;
       index = 2;
       mac = "00:00:00:00:00:10";
     in
@@ -87,6 +87,7 @@ in
               autostart = false;
               pkgs = import nixpkgs {
                 config = {
+                  cudaSupport = true;
                   allowUnfree = true;
                   allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
                     "nvidia-x11"
@@ -189,7 +190,7 @@ in
                 imports = [ ../../../local-llm.nix ];
 
                 microvm.vcpu = 16;
-                microvm.mem = 4*8192;
+                microvm.mem = 5*8192;
                 services.open-webui = {
                   openFirewall = true;
                   stateDir = openWebUiStateContainer;
@@ -211,9 +212,9 @@ in
                   DeviceAllow = lib.mkForce [ ];
                   DevicePolicy = lib.mkForce "auto";
                 };
-
                 services.ollama = {
-                  acceleration = lib.mkForce "cuda";
+                  #acceleration = lib.mkForce "cuda";
+                  #package = pkgs.ollama-cuda;
                   user = "ollama";
                   group = "ollama";
                   home = ollamaStateContainer;
@@ -266,7 +267,7 @@ in
                   nvidiaSettings = true;
 
                   # Optionally, you may need to select the appropriate driver version for your specific GPU.
-                  # package = config.boot.kernelPackages.nvidiaPackages.stable;
+                  # package = config.boot.kernelPackages.nvidiaPackages.stable;fi
                 };
 
                 services.tailscale = {
@@ -281,6 +282,7 @@ in
                   pciutils
                   lm_sensors
                   nvtopPackages.nvidia
+                  #vllm
                 ];
 
                 users.mutableUsers = false;

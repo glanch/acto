@@ -1,5 +1,6 @@
 { config, lib, pkgs, ... }:
 {
+  
   # Add kernel module
   boot.kernelModules = ["i2c_dev"];
   

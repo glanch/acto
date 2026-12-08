@@ -37,19 +37,21 @@ in
               };
             in
             [
-              ltex-vsxi
+              ms-vscode-remote.remote-ssh
+              #ltex-vsxi
               #all-extensions.vscode-marketplace.ms-vscode.cpptools
-              all-extensions.open-vsx.ms-python.python
-              all-extensions.open-vsx.twxs.cmake
-              all-extensions.open-vsx.llvm-vs-code-extensions.vscode-clangd
-              all-extensions.open-vsx.webfreak.debug
+              #all-extensions.open-vsx.ms-python.python
+              #all-extensions.open-vsx.twxs.cmake
+              #all-extensions.open-vsx.llvm-vs-code-extensions.vscode-clangd
+              #all-extensions.open-vsx.webfreak.debug
 
-              all-extensions.vscode-marketplace.james-yu.latex-workshop
-              all-extensions.open-vsx.stkb.rewrap
+              #all-extensions.vscode-marketplace.james-yu.latex-workshop
+              #all-extensions.open-vsx.stkb.rewrap
 
               all-extensions.open-vsx.jnoortheen.nix-ide
 
               all-extensions.open-vsx.redhat.vscode-xml
+              all-extensions.open-vsx.lushay-labs.lushay-code
             ];
         };
       };

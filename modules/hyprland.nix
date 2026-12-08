@@ -36,7 +36,10 @@ in
     };
 
     # Light daemon support for backlight
-    programs.light.enable = true;
+    # TODO: find replacement 
+    # The corresponding package was removed from nixpkgs due to being unmaintained upstream. `brightnessctl` and `hardware.acpilight` offer replacements.
+
+    # programs.light.enable = false;
 
     # Enable Wayland Ozone for Electron apps
     environment.sessionVariables.NIXOS_OZONE_WL = "1";
@@ -239,8 +242,12 @@ in
                         in
           '' 
                       monitor=HDMI-A-1,1920x1080,0x0,1,transform,${toString leftMostTransform}
-                      monitor=DP-1,3840x2160,${toString leftMostWidth}x0,1.5
-                      monitor=DP-2,3840x2160,${toString (2560+leftMostWidth)}x0,1.5
+                      monitor=DP-2,3840x2160,${toString leftMostWidth}x0,1.5
+                      monitor=DP-1,3840x2160,${toString (2560+leftMostWidth)}x0,1.5
+                      #monitor=DP-1,2560x1440,0,0,1,transform,1
+                      
+                      #monitor=DP-1,2560x1440,0x0,1
+                      #monitor=DP-6,2560x1440,2560x0,1
           ''
               }
 
@@ -305,23 +312,20 @@ in
                       cursor {
                         enable_hyprcursor = false
                       }
+                      env = AQ_DRM_DEVICES,/dev/dri/card0:/dev/dri/card1
                       env = HYPRCURSOR_THEME,MyCursor
                       env = HYPRCURSOR_SIZE,32
 
                       dwindle {
                           # See https://wiki.hyprland.org/Configuring/Dwindle-Layout/ for more
-                          pseudotile = yes # master switch for pseudotiling. Enabling is bound to mainMod + P in the keybinds section below
+                          
+                          #pseudotile = yes # master switch for pseudotiling. Enabling is bound to mainMod + P in the keybinds section below
                           preserve_split = yes # you probably want this
                       }
 
                       master {
                           # See https://wiki.hyprland.org/Configuring/Master-Layout/ for more
                           new_status = "master"
-                      }
-
-                      gestures {
-                          # See https://wiki.hyprland.org/Configuring/Variables/ for more
-                          workspace_swipe = on
                       }
 
                       # Example per-device config
@@ -337,7 +341,7 @@ in
                       bind = $mainMod, space, togglefloating,
                       bind = $mainMod, D, exec, ${pkgs.walker}/bin/walker
                       bind = $mainMod, P, pseudo, # dwindle
-                      bind = $mainMod, S, togglesplit, # dwindle
+                      #bind = $mainMod, S, togglesplit, # dwindle
 
                       # Move focus with mainMod + arrow keys
                       bind = $mainMod,H, movefocus, l

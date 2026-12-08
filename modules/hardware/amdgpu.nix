@@ -9,7 +9,8 @@
   # Enable OpenGL
   hardware.graphics = {
     enable = true;
-    extraPackages = [ pkgs.amdvlk ];
-    extraPackages32 = [ pkgs.driversi686Linux.amdvlk ];
+    # Not needed from 25.11
+    #extraPackages = [ pkgs.amdvlk ];
+    #extraPackages32 = [ pkgs.driversi686Linux.amdvlk ];
   };
 }
