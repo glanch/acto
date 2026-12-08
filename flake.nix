@@ -11,7 +11,12 @@
   };
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
   inputs.nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-
+  # Patches
+  inputs.nixpkgs-patcher.url = "github:gepbird/nixpkgs-patcher";
+  # inputs.nixpkgs-patch-git-review-bump = {
+  #     url = "https://github.com/NixOS/nixpkgs/pull/554047.diff";
+  #     flake = false;
+  #   };
   # Fractional Scaling Fixes for Moonlight / Looking Glass Client
   inputs.nixpkgs-moonlightlookingglassfix.url = "github:glanch/nixpkgs/moonshine-looking-glass";
 
@@ -65,13 +70,13 @@
   inputs.walker.url = "github:abenz1267/walker";
 
   outputs =
-    { self, nixpkgs, home-manager, deploy-rs, agenix, disko, hyprland, nix-vscode-extensions, nur, firefox-addons, nixos-vfio, nixpkgs-unstable, microvm, nix-colors, musnix, walker, ... }@attrs:
+    { self, nixpkgs, nixpkgs-patcher, home-manager, deploy-rs, agenix, disko, hyprland, nix-vscode-extensions, nur, firefox-addons, nixos-vfio, nixpkgs-unstable, microvm, nix-colors, musnix, walker, ... }@attrs:
 
     let
       system = "x86_64-linux";
     in
     {
-      nixosConfigurations."acto" = nixpkgs.lib.nixosSystem {
+      nixosConfigurations."acto" = nixpkgs-patcher.lib.nixosSystem {
         system = system;
         specialArgs = attrs;
         modules = [ ./configuration.nix ];
