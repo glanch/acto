@@ -8,6 +8,7 @@ in
     nixos-vfio.nixosModules.default
     ./vms/win10-libvirtd.nix
     ./vms/win11-libvirtd.nix
+    ./vms/tauiglanch-libvirtd.nix
     ./vms/microvms
   ];
   options.custom.virtualisation.vfio = {

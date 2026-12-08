@@ -9,11 +9,12 @@ let
 
   # VFIO Device Identifier
   RTX2080SuperPCIDevices = [ "10de:1e81" "10de:10f8" "10de:1ad8" "10de:1ad9" ];
+  GTX1080tiPCIDevices = ["10de:1b80" "10de:10f0"];
   RX580PCIDevices = [ "1002:aaf0" "1002:67df" ];
   RaphaeliGPUPCIDevices = [ "1002:164e" ];
   RembrandtPCIDevices = [ "1002:1640" ];
 
-  defaultVFIODevices = RTX2080SuperPCIDevices;
+  defaultVFIODevices =  GTX1080tiPCIDevices;
 
   # Overlay for adding .unstable to pkgs
   unstable-packages = final: _prev: {
@@ -198,6 +199,7 @@ in
   custom.virtualisation.vms.localllm-microvm.enable = lib.mkDefault true;
   custom.virtualisation.vms.win10-libvirtd.enable = lib.mkDefault true;
   custom.virtualisation.vms.win11-libvirtd.enable = lib.mkDefault true;
+  custom.virtualisation.vms.tauiglanch-libvirtd.enable = lib.mkDefault true;
 
   # Enable docker
   custom.virtualisation.docker.enable = true;
@@ -205,8 +207,8 @@ in
   users.mutableUsers = false;
 
   # XBox Controller
-  hardware.xone.enable = true;
-  hardware.xpadneo.enable = true;
+  hardware.xone.enable = false;
+  hardware.xpadneo.enable = false;
 
   # Enable shell configuration
   custom.shell.enable = true;
