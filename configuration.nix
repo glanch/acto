@@ -224,7 +224,6 @@ in
       firefox
       vim
       mixxx
-      clang-tools_15
       chromium
       direnv
       nixpkgs-fmt

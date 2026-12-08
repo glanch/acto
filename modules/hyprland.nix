@@ -36,7 +36,10 @@ in
     };
 
     # Light daemon support for backlight
-    programs.light.enable = true;
+    # TODO: find replacement 
+    # The corresponding package was removed from nixpkgs due to being unmaintained upstream. `brightnessctl` and `hardware.acpilight` offer replacements.
+
+    # programs.light.enable = false;
 
     # Enable Wayland Ozone for Electron apps
     environment.sessionVariables.NIXOS_OZONE_WL = "1";

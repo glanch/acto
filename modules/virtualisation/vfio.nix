@@ -51,7 +51,7 @@ in
         spice
         spice-gtk
         spice-protocol
-        win-virtio
+        virtio-win
         win-spice
         virtiofsd
       ];
@@ -79,8 +79,9 @@ in
 
           qemu = {
             swtpm.enable = true;
-            ovmf.enable = true;
-            ovmf.packages = [ pkgs.OVMFFull.fd ];
+            # Not needed from 25.11
+            #ovmf.enable = true;
+            #ovmf.packages = [ pkgs.OVMFFull.fd ];
           }; 
           
           /*           scopedHooks.qemu = {

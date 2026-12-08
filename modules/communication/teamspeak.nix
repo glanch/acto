@@ -12,13 +12,13 @@ in
     {
       users.users.christopher = {
         packages = with pkgs; [
-          teamspeak_client
+          #teamspeak3
         ];
       };
 
       # TS3 is unfree, allow it
       nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-        "teamspeak_client"
+        "teamspeak3"
       ];
     };
 }
