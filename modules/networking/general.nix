@@ -41,7 +41,7 @@
       Name = "enp7s0";
     };
     networkConfig = {
-      DHCP = "no";
+      DHCP = "yes";
       IgnoreCarrierLoss = "true";
       ConfigureWithoutCarrier = "yes";
     };
