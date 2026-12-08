@@ -9,7 +9,7 @@
       "https://cache.nixos-cuda.org"
     ];
   };
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   inputs.nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
   # Patches
   inputs.nixpkgs-patcher.url = "github:gepbird/nixpkgs-patcher";
@@ -28,7 +28,7 @@
 
   # Home Manager
   inputs.home-manager = {
-    url = "github:nix-community/home-manager/release-26.05";
+    url = "github:nix-community/home-manager/release-26.11";
     inputs.nixpkgs.follows = "nixpkgs";
   };
 
@@ -69,13 +69,35 @@
   # Custom dmenu
   inputs.walker.url = "github:abenz1267/walker";
 
+  # Sandboxed Claude dev shells
+  inputs.agent-sandbox-kit.url = "git+ssh://git@github.com/glanch/agent-sandbox-kit?rev=920fc2e8fbed4300c5ed8162becda70c327d7b8a";
+  inputs.agent-sandbox-kit.inputs.nixpkgs.follows = "nixpkgs";
+
   outputs =
-    { self, nixpkgs, nixpkgs-patcher, home-manager, deploy-rs, agenix, disko, hyprland, nix-vscode-extensions, nur, firefox-addons, nixos-vfio, nixpkgs-unstable, microvm, nix-colors, musnix, walker, ... }@attrs:
+    { self, nixpkgs, nixpkgs-patcher, home-manager, deploy-rs, agenix, disko, hyprland, nix-vscode-extensions, nur, firefox-addons, nixos-vfio, nixpkgs-unstable, microvm, nix-colors, musnix, walker, agent-sandbox-kit, ... }@attrs:
 
     let
       system = "x86_64-linux";
+      sandboxPkgs = import nixpkgs {
+        inherit system;
+        config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [ "claude-code" ];
+      };
+      sandboxShells = agent-sandbox-kit.lib.${system}.mkAgentSandboxShells {
+        pkgs = sandboxPkgs;
+        packages = with sandboxPkgs; [ git ripgrep fd jq nixpkgs-fmt ];
+        env = { };
+        domains = {
+          "anthropic.com" = "*";
+          "claude.com" = "*";
+          "github.com" = [ "GET" "HEAD" ];
+          "githubusercontent.com" = [ "GET" "HEAD" ];
+          "nixos.org" = [ "GET" "HEAD" ];
+        };
+      };
     in
     {
+      devShells.${system}.claudesbxed = sandboxShells.shell;
+
       nixosConfigurations."acto" = nixpkgs-patcher.lib.nixosSystem {
         system = system;
         specialArgs = attrs;
