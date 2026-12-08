@@ -19,14 +19,14 @@ let
   # Overlay for adding .unstable to pkgs
   unstable-packages = final: _prev: {
     unstable = import nixpkgs-unstable {
-      system = final.system;
+      system = final.stdenv.hostPlatform.system;
       config.allowUnfree = true;
     };
   };
 
   moonlightlookingglassfix-packages = final: _prev: {
     moonlightlookingglass = import nixpkgs-moonlightlookingglassfix {
-      system = final.system;
+      system = final.stdenv.hostPlatform.system;
       config.allowUnfree = true;
     };
   };
@@ -153,8 +153,8 @@ in
   };
 
   # Enable the GNOME Desktop Environment.
-  services.xserver.displayManager.gdm.enable = true;
-  services.xserver.desktopManager.gnome.enable = true;
+  services.displayManager.gdm.enable = true;
+  services.desktopManager.gnome.enable = true;
 
   # See https://nixos.wiki/wiki/GNOME/Calendar
   programs.dconf.enable = true;
@@ -249,7 +249,6 @@ in
       nixpkgs-fmt
       htop
       anki
-      zotero
       languagetool
       evince
       joplin
@@ -315,9 +314,7 @@ in
     ];
   };
 
-  systemd.user.extraConfig = ''
-    DefaultEnvironment="PATH=/run/wrappers/bin:/etc/profiles/per-user/%u/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin"
-  '';
+  systemd.user.settings.Manager.DefaultEnvironment = ''"PATH=/run/wrappers/bin:/etc/profiles/per-user/%u/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin"'';
 
   #xdg.portal.config.common = {
   #  default = [ "gtk" ];
