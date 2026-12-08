@@ -7,6 +7,19 @@ let
   cfg = config.custom.hyprland;
 
   swayidleScript = pkgs.writeShellScript "sleep.sh" "echo foo > /home/christopher/testexec.txt";
+
+  # Turn all monitors back on, retrying until each one reports DPMS on.
+  dpmsWake = pkgs.writeShellScript "hypr-dpms-wake" ''
+    for _ in 1 2 3 4 5; do
+      timeout 5 hyprctl dispatch 'hl.dsp.dpms({ action = "enable" })' >/dev/null 2>&1
+      sleep 2
+      if timeout 5 hyprctl monitors -j \
+        | ${pkgs.jq}/bin/jq -e 'length > 0 and all(.[]; .dpmsStatus)' >/dev/null; then
+        exit 0
+      fi
+    done
+    exit 1
+  '';
 in
 {
 
@@ -86,7 +99,9 @@ in
 
         settings = {
           general = {
-            after_sleep_cmd = "hyprctl dispatch dpms on";
+            # A single DPMS enable does not reliably wake all monitors here
+            # (multiple DRM devices), so retry until every monitor reports on.
+            after_sleep_cmd = "${dpmsWake}";
             ignore_dbus_inhibit = false;
             lock_cmd = "${pkgs.hyprlock}/bin/hyprlock";
           };
