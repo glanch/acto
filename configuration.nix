@@ -59,6 +59,21 @@ in
   musnix.enable = true;
   musnix.rtcqs.enable = true;
 
+  # Tell uv to install user-level binaries onto $PATH.
+  environment.localBinInPath = true;
+
+  # Let unpatched binaries (uv-managed Python, pip wheels with C deps)
+  # find a dynamic linker and the shared libraries they expect.
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      stdenv.cc.cc.lib # libstdc++.so.6 for most wheels
+      zlib # CPython, many compiled extensions
+      openssl
+      libffi
+      glibc
+    ];
+  };
 
   # Enable flakes
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -68,11 +83,13 @@ in
       "https://colmena.cachix.org"
       "https://hyprland.cachix.org"
       "https://nix-community.cachix.org"
+      "https://cache.nixos-cuda.org"
     ];
     extra-trusted-public-keys = [
       "colmena.cachix.org-1:7BzpDnjjH8ki2CT3f6GdOk7QAzPOl+1t3LvTLXqYcSg="
       "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+      "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
     ];
   };
   # Allow unfree packages
@@ -221,7 +238,7 @@ in
     openssh.authorizedKeys.keys = [
       sshPubKey
     ];
-    extraGroups = [ "wheel" "lock" "dialout" "plugdev" "audio" "vboxusers" "libvirt" "adbusers" ];
+    extraGroups = [ "wheel" "lock" "dialout" "plugdev" "audio" "vboxusers" "libvirt" "adbusers" "wireshark" "podman" ];
     packages = with pkgs; [
       firefox
       vim
@@ -245,6 +262,8 @@ in
   };
 
   programs.corectrl.enable = true;
+
+  programs.wireshark.enable = true;
 
   home-manager.users.christopher = { pkgs, ... }: {
     home = {
@@ -319,6 +338,25 @@ in
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "23.11"; # Did you read the comment?
+  # services.gitea-actions-runner = {
+  #   package = pkgs.forgejo-runner;
+  #   instances.testrunner = {
+  #     enable = true;
+  #     name = "95d6830a-0f25-4f9e-a605-15c155417d1a";
+  #     url = "https://codeberg.org";
+  #     # Obtaining the path to the runner token file may differ
+  #     # tokenFile should be in format TOKEN=<secret>, since it's EnvironmentFile for systemd
+  #     token = "<REDACTED>"; # use tokenFile instead
+  #     labels = [
+  #       "ubuntu-latest:docker://node:16-bullseye"
+  #       "ubuntu-22.04:docker://node:16-bullseye"
+  #       "ubuntu-20.04:docker://node:16-bullseye"
+  #       "ubuntu-18.04:docker://node:16-buster"     
+  #       ## optionally provide native execution on the host:
+  #       # "native:host"
+  #     ];
+  #   };
+  # };
 }
 
 
