@@ -214,7 +214,7 @@ in
 
   # Enable both declarative VMs
   custom.virtualisation.vms.fancontrol-microvm.enable = lib.mkDefault true;
-  custom.virtualisation.vms.localllm-microvm.enable = lib.mkDefault true;
+  custom.virtualisation.vms.localllm-microvm.enable = lib.mkDefault false;
   custom.virtualisation.vms.win10-libvirtd.enable = lib.mkDefault true;
   custom.virtualisation.vms.win11-libvirtd.enable = lib.mkDefault true;
   custom.virtualisation.vms.tauiglanch-libvirtd.enable = lib.mkDefault true;

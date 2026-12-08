@@ -22,6 +22,7 @@ in
       maxVMs = 5;
       index = 4;
       mac = "00:00:00:00:00:08";
+      macVXLAN = "00:00:00:ff:00:08";
     in
     lib.mkIf cfg.enable
       {
@@ -29,9 +30,43 @@ in
           assertion = config.custom.virtualisation.vfio.enable;
           message = "VFIO needs to be enabled for fancontrol-microvm VM to function";
         }];
-
-        systemd.network = {
-          networks = builtins.listToAttrs (
+        systemd.network = 
+          {
+          #netdevs = {
+          #  # Create the bridge interface
+          #  "20-br-vxlan" = {
+          #    netdevConfig = {
+          #      Kind = "bridge";
+          #      Name = "br-vxlan";
+          #    };
+          #  };
+          #  # "20-vxlan" = {
+          #  #   netdevConfig = {
+          #  #     Kind = "vxlan";
+          #  #     Name = "vxlan10";
+          #  #     vxlanConfig = {
+          #  #       VNI = 10;
+          #  #       Group = "239.1.1.10"; # Multicast group for BUM traffic
+          #  #       Local = "10.0.0.1";
+          #  #       DestinationPort = 4789;
+          #  #     };
+          #  #   };
+          #  # };
+          #};
+          networks = {
+          #  "40-br-vxlan" = {
+          #    matchConfig.Name = "br-vxlan";
+          #    bridgeConfig = { };
+          #    # Disable address autoconfig when no IP configuration is required
+          #    #networkConfig.LinkLocalAddressing = "no";
+          #    linkConfig = {
+          #      # or "routable" with IP addresses configured
+          #      RequiredForOnline = "carrier";
+          #      #VLANFiltering = "no";
+          #    };
+          #  };
+          } //
+          builtins.listToAttrs (
             map
               (index: {
                 name = "30-vm${toString index}";
@@ -97,8 +132,15 @@ in
                 id = "vm${toString index}";
                 type = "tap";
                 inherit mac;
-              }];
+              }
+                # {
+                #   id = "vm4vxlan";
+                #   type = "tap";
+                #   mac = macVXLAN;
+                # }
+                ];
 
+              microvm.mem = 1024;
               networking.useNetworkd = true;
 
               systemd.network.networks."10-eth" = {
@@ -189,8 +231,9 @@ in
                 # https://github.com/NVIDIA/open-gpu-kernel-modules#compatible-gpus 
                 # Only available from driver 515.43.04+
                 # Currently alpha-quality/buggy, so false is currently the recommended setting.
-                open = true;
-
+                open = false;
+                branch = "legacy_580";
+                #package = config.boot.kernelPackages.nvidiaPackages.legacy_580; # Older versions
                 # Enable the Nvidia settings menu,
                 # accessible via `nvidia-settings`.
                 nvidiaSettings = true;

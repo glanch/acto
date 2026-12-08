@@ -98,7 +98,6 @@ in
                 type = "tap";
                 inherit mac;
               }];
-
               networking.useNetworkd = true;
 
               systemd.network.networks."10-eth" = {
@@ -166,7 +165,7 @@ in
                 }];
 
               microvm.vcpu = 16;
-              microvm.mem = 8192;
+              microvm.mem = 32768;
               services.open-webui = {
                 openFirewall = true;
                 stateDir = "/var/lib/open-webui-home";
@@ -191,7 +190,7 @@ in
 
               services.ollama = {
 
-                acceleration = lib.mkForce "cuda";
+                # acceleration = lib.mkForce "cuda";
                 user = "ollama";
                 group = "ollama";
                 home = "/var/lib/ollama-home";
@@ -280,12 +279,7 @@ in
           ''
             fec0::1 ${cfg.hostname}
           '';
-        networking.nat = {
-          enable = true;
-          internalIPs = [ "10.0.0.0/24" ];
-          # Change this to the interface with upstream Internet access
-          externalInterface = "wlp14s0";
-        };
+       
       };
 }
 
